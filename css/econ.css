@@ -1,0 +1,164 @@
+/* ==========================================================================
+   econ.css — 互動圖的機制樣式（補 style.css 沒有的部分）
+   顏色一律用 style.css 的 token，深淺色自動跟著變
+   ========================================================================== */
+
+/* ---------- 工具提示 ---------- */
+.tooltip {
+  position: fixed; z-index: 60; left: 0; top: 0; pointer-events: none;
+  min-width: 150px; max-width: 270px; padding: 8px 12px;
+  background: var(--surface); color: var(--ink);
+  border: var(--bw) solid var(--ink); border-radius: var(--r-s); box-shadow: var(--lift-s);
+  font-size: var(--fs-micro); line-height: 1.5;
+  opacity: 0; transform: translateY(4px); transition: opacity var(--t-fast), transform var(--t-fast);
+}
+.tooltip.is-visible { opacity: 1; transform: none; }
+.tooltip__title { font-weight: 700; font-size: var(--fs-small); margin-bottom: 2px; }
+.tooltip__row { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
+.tooltip__label { color: var(--ink-2); }
+.tooltip__value { font-family: var(--font-mono); font-weight: 700; font-variant-numeric: tabular-nums; }
+.has-tip { cursor: help; }
+.hit { fill: transparent; stroke: none; }
+
+/* ---------- SVG 把手（焦點在外層 g） ---------- */
+.handle-wrap { outline: none; cursor: grab; }
+.handle-wrap:focus-visible .handle { stroke: var(--focus); stroke-width: 5; }
+.handle-wrap:focus-visible .handle-arrows { stroke: var(--focus); }
+.econ.is-dragging, .econ.is-dragging .handle-wrap, .econ.is-dragging .handle-hit { cursor: grabbing; }
+.econ.is-dragging .has-tip { pointer-events: none; }
+.econ { touch-action: pan-y; }
+
+/* ---------- 軸上的動態關鍵值 ---------- */
+.lbl--tag {
+  fill: var(--ink); font-family: var(--font-mono) !important; font-size: 12px; font-weight: 700;
+  font-variant-numeric: tabular-nums; stroke: var(--chart-bg); stroke-width: 4px; paint-order: stroke fill;
+}
+.tag-tick { stroke: var(--chart-axis); stroke-width: 1.5; }
+.axis .tick.is-knocked text { opacity: 0; }
+
+/* 曲線名稱：前面一小段線 */
+.ctag__key { stroke-width: 2.75; }
+.ctag .lbl--curve { font-size: 13px; }
+
+/* 直方圖、長條 */
+.bar--ghost { fill: none; stroke: var(--chart-annot); stroke-width: 1.25; stroke-dasharray: 3 3; }
+.bar-val { font-family: var(--font-mono) !important; font-variant-numeric: tabular-nums; font-size: 12px; font-weight: 700; fill: var(--ink); }
+
+/* ---------- 圖例的小圖示 ---------- */
+.legend__key { flex: none; width: 24px; height: 14px; overflow: visible; }
+.legend__key .curve { stroke-width: 2.5; }
+.legend__key .handle { filter: none; stroke-width: 2; }
+
+/* ---------- 多面板圖（並排） ---------- */
+.fig__multi { display: grid; grid-template-columns: minmax(0, 1fr); background: var(--chart-bg); }
+.fig__multi > .fig__plot + .fig__plot { border-top: 1px dashed var(--rule); }
+.fig__multi > [hidden] { display: none !important; }
+@container fig (min-width: 520px) {
+  .fig__multi--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fig__multi--3 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.35fr); }
+  .fig__multi--2 > .fig__plot + .fig__plot,
+  .fig__multi--3 > .fig__plot + .fig__plot { border-top: 0; border-left: 1px dashed var(--rule); }
+}
+.fig__plot--sub { padding-top: var(--s2); }
+.fig__caption { margin: 0; padding: 0 var(--s3) var(--s2); font-size: var(--fs-micro); color: var(--ink-2); background: var(--chart-bg); text-align: center; }
+
+/* 控制區裡的插槽（滑桿會依政策重建） */
+.fig__slot { display: contents; }
+.control.is-disabled .control__label, .control.is-disabled .control__value { opacity: 0.5; }
+.control__hint { grid-column: 1 / -1; margin: 0; font-size: var(--fs-micro); color: var(--ink-2); }
+.control__ends { grid-column: 1 / -1; display: flex; justify-content: space-between; margin-top: -6px; font-size: var(--fs-micro); color: var(--ink-2); }
+
+/* 讀數：重算時閃一下（「已重算，結果相同」） */
+.readout.is-flash { animation: readout-flash 900ms var(--ease); }
+@keyframes readout-flash { 0%, 35% { background: var(--accent); color: var(--accent-ink); } 100% { background: var(--surface); } }
+.readout--hl.is-flash { animation: none; }
+.readout__value--badge { font-size: 1rem; white-space: normal; }
+.readout[hidden] { display: none; }
+
+/* ---------- 測驗清單 ---------- */
+.quiz-list { display: grid; gap: var(--s5); }
+.quiz-list .quiz + .quiz { margin-top: 0; }
+.quiz-list .quiz__score { margin-top: 0; justify-content: space-between; flex-wrap: wrap; }
+@media (min-width: 900px) { .quiz-list { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } .quiz-list .quiz__score { grid-column: 1 / -1; } }
+.quiz__opt .katex { font-size: 1.02em; }
+.quiz--predict { margin: var(--s5) 0; }
+
+/* ---------- 內文裡的小表格（弧彈性算例） ---------- */
+.table td.num, .table th.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; text-align: right; }
+
+/* ---------- 首頁 hero 迷你圖 ---------- */
+.hero-fig { align-self: center; }
+.hero-fig .fig__head { padding-bottom: var(--s2); }
+.hero-fig .fig__plot { padding-bottom: var(--s3); }
+
+@media (prefers-reduced-motion: reduce) {
+  .readout.is-flash { animation: none; outline: 2px solid var(--accent); outline-offset: -2px; }
+  .tooltip { transition: none; }
+}
+@media print {
+  .tooltip { display: none; }
+}
+
+/* ---------- 水平加總：同一條價格線上把 A、B 的數量接起來 ---------- */
+.stack-seg { stroke-width: 7; stroke-linecap: butt; opacity: 0.9; }
+.fig__multi.is-overlay { grid-template-columns: minmax(0, 1fr) !important; }
+.fig__multi.is-overlay > .fig__plot { border-left: 0 !important; border-top: 0 !important; }
+.panel-title { font-family: var(--font-sans); font-size: 13px; font-weight: 700; fill: var(--ink); stroke: var(--chart-bg); stroke-width: 4px; paint-order: stroke fill; }
+
+/* ---------- 章節頁：目錄也黏在導覽列下方，跳轉與黏住的圖卡都要讓出它的高度 ---------- */
+html:has(.toc--sticky) { scroll-padding-top: calc(var(--nav-h) + 84px); }
+@media (min-width: 1080px) and (min-height: 780px) {
+  body:has(.toc--sticky) .split__fig { top: calc(var(--nav-h) + 78px); }
+  .split__fig.is-tall { position: static; }      /* 圖卡比可視高度還高時不黏，免得下半部的控制項被卡住 */
+}
+
+/* ---------- split 多一列：公式與重點排在圖後面（手機單欄時也是先圖、後公式） ---------- */
+.split__after { min-width: 0; max-width: var(--measure); }
+@media (min-width: 1080px) {
+  .split--after { grid-template-rows: auto 1fr; row-gap: var(--s5); }
+  .split--after > .split__text { grid-column: 1; grid-row: 1; }
+  .split--after > .split__fig { grid-column: 2; grid-row: 1 / span 2; }
+  .split--after > .split__after { grid-column: 1; grid-row: 2; }
+  .split--flip.split--after > .split__text, .split--flip.split--after > .split__after { grid-column: 2; }
+  .split--flip.split--after > .split__fig { grid-column: 1; }
+}
+
+/* 旗艦圖（.fig--wide 獨占整列）上下多留一點呼吸 */
+.stack > .fig--wide { margin-top: var(--s6); }
+.stack > .fig--wide + * { margin-top: var(--s6); }
+
+/* ---------- 首頁：練習場入口 ---------- */
+.home-practice { display: grid; gap: var(--s6); align-items: center; }
+@media (min-width: 900px) { .home-practice { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+
+/* ---------- 練習場頁 ---------- */
+.practice-wrap { max-width: 52rem; }
+.practice-rules { margin-top: var(--s6); }
+.practice-rules ul { margin: 0; padding-left: 1.2em; }
+.practice-rules li + li { margin-top: 4px; }
+.practice-back { margin: var(--s5) 0 0; font-size: var(--fs-small); color: var(--ink-2); }
+
+/* ---------- 手機與平板：不跑版的保險 ------------------------------------- */
+/* 分段按鈕放不下時換行，不藏在橫向捲動裡（320px 的手機也看得到每個選項） */
+.seg { flex-wrap: wrap; overflow-x: visible; }
+/* 練習場的題型列可以縮到螢幕寬 */
+#practice-types { min-width: 0; max-width: 100%; }
+/* 章名只在標點後換行，不在詞的中間斷開；真的太長才任意斷 */
+.chapter-hero h1, .hero h1 { word-break: keep-all; overflow-wrap: anywhere; }
+/* 進度條在 0% 時不要露出右邊框那一小截：邊框改用內陰影畫 */
+.progress__bar { border: 0; box-shadow: inset -2px -1px 0 var(--ink); }
+/* 標題裡有 <mark> 時，Safari 的 keep-all 會斷在詞中間：用片語盒子指定可以換行的地方 */
+.h1-phrase { display: inline-block; }
+
+/* ---------- 設計複查（Fable）------------------------------------------------ */
+/* 預測題放在 .prose 裡：選項不要吃到內文清單的縮排，題幹和選項之間留回原本的距離 */
+.prose .quiz__opts { padding-left: 0; }
+.prose .quiz__opts li + li { margin-top: 0; }
+.prose .quiz__q { margin-bottom: var(--s4); }
+.prose h2 + .quiz--predict { margin-top: var(--s4); }
+/* 表格裡的數字欄不拆行（手機上「12」曾被拆成上下兩個字） */
+.table td.num, .table th.num { white-space: nowrap; }
+.home-practice .table td:first-child { white-space: nowrap; }
+/* 獨占整列但不是 .fig--wide 的圖卡（15-1 三格並排）也多留一點呼吸 */
+.stack > .fig { margin-top: var(--s6); }
+.stack > .fig + * { margin-top: var(--s6); }

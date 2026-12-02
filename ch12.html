@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 12 章 不確定性｜拉拉看 個體經濟學</title>
+<meta name="description" content="期望效用、確定等值、風險貼水、保險的最適保額、分散投資與風險分攤：四張可以動手拖的互動圖與小測驗。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%23FFD60A' stroke='%2316231F' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/econ.css">
+<script>
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="js/models.js"></script>
+<script defer src="js/core.js"></script>
+<script defer src="js/ch12.js"></script>
+<script defer src="js/app.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要內容</a>
+
+<div class="progress" role="progressbar" aria-label="閱讀進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+  <div class="progress__bar" style="--p:0"></div>
+</div>
+
+<header class="site-nav">
+  <div class="wrap site-nav__inner">
+    <a class="brand" href="index.html"><span class="brand__dot" aria-hidden="true"></span>拉拉看<span class="brand__sub">個體經濟學 Ch12–16</span></a>
+    <ul class="site-nav__links">
+      <li><a href="ch12.html" aria-current="page"><span class="num">12</span><span class="nav-label">不確定性</span></a></li>
+      <li><a href="ch14.html"><span class="num">14</span><span class="nav-label">消費者剩餘</span></a></li>
+      <li><a href="ch15.html"><span class="num">15</span><span class="nav-label">市場需求</span></a></li>
+      <li><a href="ch16.html"><span class="num">16</span><span class="nav-label">均衡</span></a></li>
+      <li><a href="practice.html"><span class="num">練</span><span class="nav-label">練習場</span></a></li>
+    </ul>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="切換深色／淺色主題">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    </button>
+  </div>
+</header>
+<noscript><div class="wrap"><p class="callout callout--warn">這個網站的互動圖、測驗和練習場需要 JavaScript。請開啟 JavaScript 後重新整理。</p></div></noscript>
+
+<main id="main">
+<section class="chapter-hero paper">
+  <div class="wrap chapter-hero__grid">
+    <div class="chapter-hero__num" aria-hidden="true">12</div>
+    <div>
+      <p class="kicker">Chapter 12 · 不確定性（Uncertainty）</p>
+      <h1>穩穩拿，還是賭一把？</h1>
+      <p class="lead">出不出事、漲不漲、下不下雨，很多選擇都附帶機率。這一章用同一套工具回答三件事：一張彩券值多少錢、保險該買多少，以及為什麼分散和互助能讓風險變小。</p>
+      <p class="hook">給你兩個選擇：直接拿 500 元；或擲一次銅板，正面 1,000、反面 0。<mark>期望值一模一樣，你為什麼還是有偏好？</mark></p>
+      <div class="chapter-hero__meta"><span class="badge badge--play">4 張可玩圖</span><span class="badge">5 題小測驗</span><span class="badge">閱讀約 25 分鐘</span></div>
+    </div>
+  </div>
+</section>
+
+<nav class="toc toc--sticky" aria-label="本章目錄">
+  <div class="wrap">
+    <ol>
+      <li><a href="#s1">彩券值多少錢？ <span class="toc__play">可玩</span></a></li>
+      <li><a href="#s2">買多少保險才剛好？ <span class="toc__play">可玩</span></a></li>
+      <li><a href="#s3">兩支股票，一顆安心 <span class="toc__play">可玩</span></a></li>
+      <li><a href="#s4">一百個人湊一份保險 <span class="toc__play">可玩</span></a></li>
+      <li><a href="#s5">小測驗</a></li>
+    </ol>
+  </div>
+</nav>
+
+<section class="section" id="s1">
+  <div class="wrap">
+    <div class="split split--after">
+      <div class="split__text prose">
+<span class="section__num">12.1</span>
+<h2>彩券值多少錢？</h2>
+<p>一張彩券就是「幾種可能的結果，各配上一個機率」。最直覺的估價方式是<strong>期望值</strong><span class="term">（expected value）</span>：每個結果乘上它的機率，再加起來。可是開場那兩個選擇的期望值都是 500，大多數人還是會挑穩穩拿的那個，可見光看期望值不夠。</p>
+<p>經濟學的做法是：先把每個結果換成「滿足程度」，也就是效用，再按機率平均，叫做<strong>期望效用</strong><span class="term">（expected utility）</span>。如果效用函數往下彎，例如 <span class="mono">u(W) = √W</span>，代表錢越多，多一塊錢帶來的快樂越少。贏的時候多出來的快樂，抵不過輸的時候少掉的快樂，這種人就是<strong>風險趨避</strong><span class="term">（risk averse）</span>。</p>
+<p>有了期望效用，就能反過來問：拿多少<em>確定</em>的錢，跟這張彩券一樣好？這筆錢叫<strong>確定等值</strong><span class="term">（certainty equivalent, CE）</span>。期望值減掉確定等值叫<strong>風險貼水</strong><span class="term">（risk premium）</span>，是為了不必承擔風險，他願意少拿的錢。在圖 12-1 上，它就是兩個點之間那段水平距離。</p>
+      </div>
+      <div class="split__fig">
+<figure class="fig" id="fig-12-1" aria-labelledby="fig-12-1-t">
+  <header class="fig__head">
+    <span class="fig__num">圖 12-1 · 可玩</span>
+    <h3 class="fig__title" id="fig-12-1-t">你有多怕輸？</h3>
+    <p class="fig__hook">拖兩個黃點改變彩券的兩個結果。同一張彩券，換一種人來看，值多少錢就不一樣。</p>
+  </header>
+  <div class="fig__body">
+    <div class="fig__stage">
+      <div class="fig__plot"><span class="fig__hint">拖曳黃點</span></div>
+      <ul class="fig__legend"></ul>
+    </div>
+    <div class="fig__panel">
+      <p class="fig__task" data-done="完成：風險中立的人只看期望值，貼水是 0；風險愛好的人，確定等值比期望值還高，貼水變成負的：他寧可倒貼，也要留著賭一把的機會。">切到「風險中立」，風險貼水變成多少？再切到「風險愛好」，它變成負的，代表什麼？</p>
+      <div class="fig__controls"></div>
+      <div class="fig__readouts"></div>
+    </div>
+  </div>
+  <p class="fig__note"></p>
+</figure>
+      </div>
+      <div class="split__after prose">
+<div class="formula">
+  <span class="formula__name">關鍵公式 · 期望效用與確定等值</span>
+  <div class="formula__math">$$EU = \pi_1\,u(W_1) + \pi_2\,u(W_2),\qquad u(CE) = EU$$</div>
+  <dl class="formula__legend"><dt>π<sub>1</sub>, π<sub>2</sub></dt><dd>兩個結果的機率，加起來是 1</dd><dt>u(·)</dt><dd>效用函數，把錢換成滿足程度</dd><dt>CE</dt><dd>確定等值：效用剛好等於 EU 的那筆確定的錢</dd></dl>
+  <p class="formula__note">風險貼水 = EV − CE。效用往下彎時它是正的，直線時是 0，往上彎時是負的。</p>
+</div>
+<div class="callout callout--key">
+  <p class="callout__title">一句話記住</p>
+  <p>同一張彩券，怕風險的人估得比期望值低；<mark>低多少，取決於效用曲線彎得多厲害</mark>。</p>
+</div>
+<div class="callout callout--tip">
+  <p class="callout__title">小技巧</p>
+  <p>判斷風險態度只要看效用函數的形狀：往下彎是趨避，直線是中立，往上彎是愛好。</p>
+</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="s2">
+  <div class="wrap stack">
+    <div class="prose">
+<span class="section__num">12.2</span>
+<h2>買多少保險才剛好？</h2>
+<div id="predict-12"></div>
+<p>換個角度看，買保險就是在兩種「狀態」之間搬錢。用 <span class="mono">C<sub>a</sub></span> 表示出事時能花的錢、<span class="mono">C<sub>na</sub></span> 表示沒出事時能花的錢，這叫<strong>狀態依存消費</strong><span class="term">（contingent consumption）</span>。</p>
+<p>假設你有財產 <span class="mono">m</span>，出事會損失 <span class="mono">L</span>。不買保險時，你的位置是 <span class="mono">(m − L, m)</span>。每買 1 元保額要付 <span class="mono">γ</span> 元保費：出事時理賠扣掉保費，淨多拿 <span class="mono">1 − γ</span>；沒出事時白白付掉 <span class="mono">γ</span>。所以多買保險，就是沿著一條斜率 <span class="mono">−γ/(1 − γ)</span> 的預算線往右下走。</p>
+<p>要停在線上的哪裡？用期望效用畫出無異曲線，找它和預算線相切的那一點，就是最適保額。圖 12-2 先別急著按按鈕，用手把它找出來。</p>
+    </div>
+<figure class="fig fig--wide" id="fig-12-2" aria-labelledby="fig-12-2-t">
+  <header class="fig__head">
+    <span class="fig__num">圖 12-2 · 可玩</span>
+    <h3 class="fig__title" id="fig-12-2-t">買多少保險才剛好？</h3>
+    <p class="fig__hook">沿著預算線拖黃點，就是在選保額。碰到 45° 線那一刻，出不出事你都一樣有錢。</p>
+  </header>
+  <div class="fig__body">
+    <div class="fig__stage">
+      <div class="fig__plot"><span class="fig__hint">拖曳黃點</span></div>
+      <ul class="fig__legend"></ul>
+    </div>
+    <div class="fig__panel">
+      <p class="fig__task">先不要按按鈕。拖黃點，把「期望效用」拉到最高。你停下來的位置在 45° 線的哪一邊？</p>
+      <div class="fig__controls"></div>
+      <div class="fig__readouts"></div>
+    </div>
+  </div>
+  <p class="fig__note"><strong>固定的數字：</strong>財產 m = 40,000 元、可能的損失 L = 30,000 元、效用 u(c) = ln c。<span data-dyn></span></p>
+</figure>
+    <div class="prose">
+<div class="formula">
+  <span class="formula__name">關鍵公式 · 最適保額的條件</span>
+  <div class="formula__math">$$\frac{\pi\,u^{\prime}(C_a)}{(1-\pi)\,u^{\prime}(C_{na})} = \frac{\gamma}{1-\gamma}$$</div>
+  <dl class="formula__legend"><dt>π</dt><dd>出事的機率</dd><dt>γ</dt><dd>每 1 元保額的保費</dd><dt>u′</dt><dd>邊際效用：多一塊錢多出的效用</dd></dl>
+  <p class="formula__note">左邊是無異曲線的斜率（取絕對值），右邊是預算線的斜率。γ = π 時只剩 u′(C<sub>a</sub>) = u′(C<sub>na</sub>)，所以 C<sub>a</sub> = C<sub>na</sub>：買足額。</p>
+</div>
+<div class="callout callout--key">
+  <p class="callout__title">一句話記住</p>
+  <p>保費公平就買足額；保費一貴，<mark>就留一點風險自己扛</mark>。</p>
+</div>
+<div class="callout callout--warn">
+  <p class="callout__title">常見錯誤</p>
+  <p>預算線的斜率是 −γ/(1 − γ)，不是 −γ。多買 1 元保額時，出事那一邊拿到的是理賠扣掉保費後的 1 − γ。</p>
+</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="s3">
+  <div class="wrap">
+    <div class="split split--after">
+      <div class="split__text prose">
+<span class="section__num">12.3</span>
+<h2>兩支股票，一顆安心</h2>
+<p>保險不是降低風險的唯一辦法。假設有兩家公司：冰品店晴天生意好，雨具店雨天生意好，晴天雨天各半。只買其中一家，你的報酬會跟著天氣大起大落。</p>
+<p>兩家各買一半呢？晴天時冰品賺得多、雨具賺得少，雨天剛好反過來，加起來兩種天氣拿到的一樣多：期望值沒變，起伏卻不見了。這就是<strong>分散投資</strong><span class="term">（diversification）</span>。</p>
+<p>關鍵在於兩支股票此消彼長，報酬是<strong>負相關</strong>的。如果兩家公司都是晴天賺、雨天賠，買再多家也分散不了風險。</p>
+      </div>
+      <div class="split__fig">
+<figure class="fig fig--mini" id="fig-12-3" aria-labelledby="fig-12-3-t">
+  <header class="fig__head">
+    <span class="fig__num">圖 12-3 · 可玩</span>
+    <h3 class="fig__title" id="fig-12-3-t">兩支股票，一顆安心</h3>
+    <p class="fig__hook">雞蛋分兩籃，前提是兩個籃子不會一起翻。</p>
+  </header>
+  <div class="fig__body">
+    <div class="fig__stage">
+      <div class="fig__plot"></div>
+    </div>
+    <div class="fig__panel">
+      <p class="fig__task" data-done="完成：兩支各買 5 股，晴天、雨天都拿 100 元。期望值沒變，起伏消失了。">把兩根長條調到一樣高。</p>
+      <div class="fig__controls"></div>
+      <div class="fig__readouts"></div>
+    </div>
+  </div>
+  <p class="fig__note"></p>
+</figure>
+      </div>
+      <div class="split__after prose">
+<div class="formula">
+  <span class="formula__name">算式 · 兩種天氣的報酬</span>
+  <div class="formula__math">$$R_{\text{sun}} = 15x + 5(10-x),\qquad R_{\text{rain}} = 5x + 15(10-x)$$</div>
+  <dl class="formula__legend"><dt>x</dt><dd>冰品股買幾股（一共 10 股，其餘買雨具股）</dd><dt>R<sub>sun</sub>, R<sub>rain</sub></dt><dd>晴天、雨天的總報酬（元）</dd></dl>
+  <p class="formula__note">x = 5 時兩式都等於 100：不管天氣如何，報酬都一樣。</p>
+</div>
+<div class="callout callout--key">
+  <p class="callout__title">一句話記住</p>
+  <p>分散靠的是<mark>此消彼長</mark>：兩支股票一起漲跌，買再多支也沒用。</p>
+</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="s4">
+  <div class="wrap">
+    <div class="split split--after split--flip">
+      <div class="split__text prose">
+<span class="section__num">12.4</span>
+<h2>一百個人湊一份保險</h2>
+<p>分散需要剛好反向的資產，現實中不好找。另一個辦法完全不需要反向：找很多人一起扛。假設每個人每年有 1% 的機率損失 10,000 元，大家約定：誰出事，損失就由所有人平分。</p>
+<p>一個人自己扛，絕大多數年份一毛都不用出，倒楣的那一年要出 10,000。一千個人一起分攤，每人每年要出的錢幾乎都落在 100 元附近：期望值還是 100，但再也碰不到 10,000 那種年份。</p>
+<p>這叫<strong>風險分攤</strong><span class="term">（risk spreading）</span>，也是保險公司能經營下去的原因：每個人的意外彼此獨立，人一多，總損失就變得很好預測。</p>
+      </div>
+      <div class="split__fig">
+<figure class="fig" id="fig-12-4" aria-labelledby="fig-12-4-t">
+  <header class="fig__head">
+    <span class="fig__num">圖 12-4 · 可玩</span>
+    <h3 class="fig__title" id="fig-12-4-t">一百個人湊一份保險</h3>
+    <p class="fig__hook">風險不會消失，但可以攤薄到沒人痛。</p>
+  </header>
+  <div class="fig__body">
+    <div class="fig__stage">
+      <div class="fig__plot"></div>
+      <ul class="fig__legend"></ul>
+    </div>
+    <div class="fig__panel">
+      <p class="fig__task" data-done="完成：兩次的平均都在 100 元上下，差最多的是「最慘的一年」：自己扛時，最慘就是整筆 10,000；一千人分攤，最慘通常只有兩百元左右。">用 N = 1 跑 200 年，再換 N = 1,000 跑 200 年。平均差不多，哪個數字差最多？</p>
+      <div class="fig__controls"></div>
+      <div class="fig__readouts"></div>
+    </div>
+  </div>
+  <p class="fig__note"></p>
+</figure>
+      </div>
+      <div class="split__after prose">
+<div class="formula">
+  <span class="formula__name">關鍵公式 · 人越多，起伏越小</span>
+  <div class="formula__math">$$\sigma_N = \frac{\sigma_1}{\sqrt{N}}$$</div>
+  <dl class="formula__legend"><dt>σ<sub>1</sub></dt><dd>自己扛時，每年負擔的標準差（約 995 元）</dd><dt>N</dt><dd>一起分攤的人數</dd><dt>σ<sub>N</sub></dt><dd>N 人平分時，每人負擔的標準差</dd></dl>
+  <p class="formula__note">人數變成 100 倍，起伏縮成 1/10；期望值 πL = 100 元完全不變。</p>
+</div>
+<div class="callout callout--key">
+  <p class="callout__title">一句話記住</p>
+  <p>風險分攤不需要反向的資產，只需要<mark>很多彼此獨立的人</mark>。</p>
+</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="s5">
+  <div class="wrap">
+    <div class="section__head">
+      <span class="section__num">12.5</span>
+      <h2>小測驗</h2>
+      <p>五題，選一個答案馬上看解析。全部做完可以重來一次。</p>
+    </div>
+    <div id="quiz-12"></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <nav class="pager" aria-label="章節切換">
+    <a href="index.html"><span class="pager__dir">← 回首頁</span><span class="pager__title">拉拉看</span></a>
+    <a class="pager__next" href="ch14.html"><span class="pager__dir">下一章 · CH 14 →</span><span class="pager__title">你賺到的那一塊</span></a>
+  </nav>
+</div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div>
+      <a class="brand" href="index.html"><span class="brand__dot" aria-hidden="true"></span>拉拉看</a>
+      <p>個體經濟學（一）第 12、14、15、16 章的互動自學講義。章節編號對應 Varian《Intermediate Microeconomics》；網站上所有的圖、文字與題目皆為原創，數字僅供練習。</p>
+    </div>
+    <ul class="footer__links">
+      <li><a href="ch12.html">Ch12 不確定性</a></li><li><a href="ch14.html">Ch14 消費者剩餘</a></li>
+      <li><a href="ch15.html">Ch15 市場需求</a></li><li><a href="ch16.html">Ch16 均衡</a></li><li><a href="practice.html">練習場</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

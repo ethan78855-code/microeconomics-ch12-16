@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 14 章 消費者剩餘｜拉拉看 個體經濟學</title>
+<meta name="description" content="保留價格、消費者剩餘、漲價的損失、補償變量與對等變量、生產者剩餘與政策的無謂損失：四張互動圖與小測驗。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%23FFD60A' stroke='%2316231F' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/econ.css">
+<script>
+  try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="js/models.js"></script>
+<script defer src="js/core.js"></script>
+<script defer src="js/ch14.js"></script>
+<script defer src="js/app.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要內容</a>
+
+<div class="progress" role="progressbar" aria-label="閱讀進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+  <div class="progress__bar" style="--p:0"></div>
+</div>
+
+<header class="site-nav">
+  <div class="wrap site-nav__inner">
+    <a class="brand" href="index.html"><span class="brand__dot" aria-hidden="true"></span>拉拉看<span class="brand__sub">個體經濟學 Ch12–16</span></a>
+    <ul class="site-nav__links">
+      <li><a href="ch12.html"><span class="num">12</span><span class="nav-label">不確定性</span></a></li>
+      <li><a href="ch14.html" aria-current="page"><span class="num">14</span><span class="nav-label">消費者剩餘</span></a></li>
+      <li><a href="ch15.html"><span class="num">15</span><span class="nav-label">市場需求</span></a></li>
+      <li><a href="ch16.html"><span class="num">16</span><span class="nav-label">均衡</span></a></li>
+      <li><a href="practice.html"><span class="num">練</span><span class="nav-label">練習場</span></a></li>
+    </ul>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="切換深色／淺色主題">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    </button>
+  </div>
+</header>
+<noscript><div class="wrap"><p class="callout callout--warn">這個網站的互動圖、測驗和練習場需要 JavaScript。請開啟 JavaScript 後重新整理。</p></div></noscript>
+
+<main id="main">
+<section class="chapter-hero paper">
+  <div class="wrap chapter-hero__grid">
+    <div class="chapter-hero__num" aria-hidden="true">14</div>
+    <div>
+      <p class="kicker">Chapter 14 · 消費者剩餘（Consumer's Surplus）</p>
+      <h1>你賺到的那一塊</h1>
+      <p class="lead">買到東西時，你付的錢通常比心裡願意付的少。這一章把那段差距量出來，再用它回答：漲價讓人損失多少？一項政策到底讓誰得、誰失，又有多少憑空消失？</p>
+      <p class="hook">演唱會門票你用 2,800 搶到了，其實喊到 5,000 你也會買。<mark>中間那 2,200 去哪了？能不能量出來？</mark></p>
+      <div class="chapter-hero__meta"><span class="badge badge--play">4 張可玩圖</span><span class="badge">5 題小測驗</span><span class="badge">閱讀約 25 分鐘</span></div>
+    </div>
+  </div>
+</section>
+
+<nav class="toc toc--sticky" aria-label="本章目錄">
+  <div class="wrap">
+    <ol>
+      <li><a href="#s1">從階梯到面積 <span class="toc__play">可玩</span></a></li>
+      <li><a href="#s2">漲價讓你損失多少？ <span class="toc__play">可玩</span></a></li>
+      <li><a href="#s3">補多少、扣多少：CV 與 EV <span class="toc__play">可玩</span></a></li>
+      <li><a href="#s4">政策的帳本 <span class="toc__play">可玩</span></a></li>
+      <li><a href="#s5">小測驗</a></li>
+    </ol>
+  </div>
+</nav>
+
+<section class="section" id="s1">
+  <div class="wrap">
+    <div class="split split--after">
+      <div class="split__text prose">
+<span class="section__num">14.1</span>
+<h2>從階梯到面積</h2>
+<p>假設你在買飲料，按公升計價。每多買一單位，你心裡都有一個「最多願意付多少」的價格，叫<strong>保留價格</strong><span class="term">（reservation price）</span>。第一單位最想要，保留價格最高；越後面越低。把它們排起來，就是一道往下走的階梯，也就是你的需求曲線。</p>
+<p>市價是 <span class="mono">p</span> 時，你會一直買到保留價格低於 <span class="mono">p</span> 為止。每一單位「願意付的」減掉「實際付的」，是那一單位讓你賺到的；全部加起來叫<strong>消費者剩餘</strong><span class="term">（consumer's surplus）</span>，在圖上就是階梯下方、價格線上方的那一塊。</p>
+<p>單位切得越細，階梯越貼近平滑的需求曲線。到了極限，消費者剩餘就是需求曲線下方、價格線上方的面積。</p>
+      </div>
+      <div class="split__fig">
+<figure class="fig" id="fig-14-1" aria-labelledby="fig-14-1-t">
+  <header class="fig__head">
+    <span class="fig__num">圖 14-1 · 可玩</span>
+    <h3 class="fig__title" id="fig-14-1-t">從階梯到面積</h3>
+    <p class="fig__hook">每多買一單位，你心裡都有一個最高出價。上下拖黃點改變價格。</p>
+  </header>
+  <div class="fig__body">
+    <div class="fig__stage">
+      <div class="fig__plot"><span class="fig__hint">拖曳黃點</span></div>
+      <ul class="fig__legend"></ul>
+    </div>
+    <div class="fig__panel">
+      <p class="fig__task" data-done="完成：階梯越細，多出來的小三角形越少，剩餘就靠近需求線下方那塊三角形的面積。">價格不動，把單位從 1 公升切到「連續」。剩餘的數字往哪個值靠近？</p>
+      <div class="fig__controls"></div>
+      <div class="fig__readouts"></div>
+    </div>
+  </div>
+  <p class="fig__note"></p>
+</figure>
+      </div>
+      <div class="split__after prose">
+<div class="formula">
+  <span class="formula__name">關鍵公式 · 消費者剩餘</span>
+  <div class="formula__math">$$CS = \int_0^{x^*} p(x)\,dx \;-\; p^*x^*$$</div>
+  <dl class="formula__legend"><dt>p(x)</dt><dd>第 x 單位的保留價格（反需求函數）</dd><dt>x*</dt><dd>價格為 p* 時的購買量</dd></dl>
+  <p class="formula__note">第一項是「願意付的總額」，第二項是「實際付的總額」。需求是直線時，CS 就是一個三角形：½ × 底 × 高。</p>
+</div>
+<div class="callout callout--key">
+  <p class="callout__title">一句話記住</p>
+  <p>消費者剩餘 = <mark>願意付的 − 實際付的</mark>，畫出來就是需求線和價格線夾住的那一塊。</p>
+</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="s2">
+  <div class="wrap">
+    <div class="split split--after split--flip">
+      <div class="split__text prose">
+<span class="section__num">14.2</span>
+<h2>漲價讓你損失多少？</h2>
+<p>價格從 <span class="mono">p′</span> 漲到 <span class="mono">p″</span>，消費者剩餘會縮小。縮掉的那一塊可以拆成兩部分看，兩部分的意義不一樣。</p>
+<p><strong>長方形 R</strong>：漲價後你仍然在買的那些單位，每一單位都要多付 <span class="mono">p″ − p′</span>。這筆錢沒有消失，只是從你的口袋移到賣方的口袋。</p>
+<p><strong>三角形 T</strong>：因為變貴，你乾脆不買的那些單位。它們原本能帶給你的剩餘，現在沒了，也沒有人拿到。</p>
+      </div>
+      <div class="split__fig">
+<figure class="fig" id="fig-14-2" aria-labelledby="fig-14-2-t">
+  <header class="fig__head">
+    <span class="fig__num">圖 14-2 · 可玩</span>
+    <h3 class="fig__title" id="fig-14-2-t">漲價讓你損失多少？</h3>
+    <p class="fig__hook">一塊是多付的，一塊是放棄的。兩個黃點分別是原價和新價。</p>
+  </header>
+  <div class="fig__body">
+    <div class="fig__stage">
+      <div class="fig__plot"><span class="fig__hint">拖曳黃點</span></div>
+      <ul class="fig__legend"></ul>
+    </div>
+    <div class="fig__panel">
+      <p class="fig__task" data-done="完成：降價時，長方形變成「原本就買的那些，每單位省下的錢」，三角形變成「因為便宜而多買的那些，帶來的新剩餘」。">把新價往下拖到比原價低。兩塊面積的意義變成什麼？</p>
+      <div class="fig__controls"></div>
+      <div class="fig__readouts"></div>
+    </div>
+  </div>
+  <p class="fig__note"></p>
+</figure>
+      </div>
+      <div class="split__after prose">
+<div class="formula">
+  <span class="formula__name">關鍵公式 · 剩餘的變化</span>
+  <div class="formula__math">$$\Delta CS = \underbrace{(p'' - p')\,x''}_{R} \;+\; \underbrace{\tfrac12\,(p'' - p')\,(x' - x'')}_{T}$$</div>
+  <dl class="formula__legend"><dt>x′, x″</dt><dd>原價、新價下的購買量</dd><dt>R</dt><dd>繼續買的部分，多付的錢</dd><dt>T</dt><dd>不再買的部分，損失的剩餘</dd></dl>
+  <p class="formula__note">T 用三角形公式，只在需求是直線時成立；需求是曲線時要用積分。</p>
+</div>
+<div class="callout callout--warn">
+  <p class="callout__title">常見錯誤</p>
+  <p>長方形要乘<strong>新的</strong>購買量 x″，不是原本的 x′。原本多買的那幾單位，算在三角形裡。</p>
+</div>
+<div class="callout callout--key">
+  <p class="callout__title">一句話記住</p>
+  <p>漲價的損失 = <mark>多付的</mark>（長方形）＋<mark>放棄的</mark>（三角形）。</p>
+</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="s3">
+  <div class="wrap stack">
+    <div class="prose">
+<span class="section__num">14.3</span>
+<h2>補多少、扣多少：CV 與 EV</h2>
+<div id="predict-14"></div>
+<p>需求曲線下的面積好算又直觀，但嚴格來說它只是一個近似。更精確的做法是直接問：價格變動對你的影響，<em>值多少錢</em>？這個問題有兩種問法。</p>
+<p><strong>補償變量</strong><span class="term">（compensating variation, CV）</span>：價格已經變了，要<em>補給你</em>多少錢，你才能回到原來的滿足程度？它用的是<strong>新價格</strong>。</p>
+<p><strong>對等變量</strong><span class="term">（equivalent variation, EV）</span>：價格還沒變，要<em>拿走你</em>多少錢，你的滿足才會跟價格變動後一樣？它用的是<strong>舊價格</strong>。</p>
+<p>兩者一般不相等，消費者剩餘的變化 ΔCS 會夾在中間。只有效用是<strong>準線性</strong><span class="term">（quasilinear）</span>的時候，三個數字才會完全一樣，這也是經濟學家常放心使用 ΔCS 的理由。</p>
+    </div>
+<figure class="fig fig--wide" id="fig-14-3" aria-labelledby="fig-14-3-t">
+  <header class="fig__head">
+    <span class="fig__num">圖 14-3 · 可玩</span>
+    <h3 class="fig__title" id="fig-14-3-t">補償變量 vs 對等變量</h3>
+    <p class="fig__hook">補你多少才不虧，和扣你多少才一樣慘，不一定是同一個數字。拖黃點改變財貨 1 的新價格。</p>
+  </header>
+  <div class="fig__body">
+    <div class="fig__stage">
+      <div class="fig__plot"><span class="fig__hint">拖曳黃點</span></div>
+      <div class="fig__plot fig__plot--sub"></div>
+      <ul class="fig__legend"></ul>
+    </div>
+    <div class="fig__panel">
+      <p class="fig__task" data-done="完成：準線性時三根長條一樣長，CV = ΔCS = EV。沒有所得效果，三種量法就不會有差別。">看下面三根長條。切到「準線性」，它們變怎樣？</p>
+      <div class="fig__controls"></div>
+      <div class="fig__readouts"></div>
+    </div>
+  </div>
+  <p class="fig__note"><strong>固定的數字：</strong>所得 m = 100，財貨 2 的價格是 1（所以縱軸上的距離就是金額），財貨 1 原價 1。<span data-dyn></span></p>
+</figure>
+    <div class="prose">
+<div class="formula">
+  <span class="formula__name">關鍵公式 · 用間接效用定義 CV 與 EV</span>
+  <div class="formula__math">$$v(p_1'',\, m + CV) = v(p_1',\, m),\qquad v(p_1',\, m - EV) = v(p_1'',\, m)$$</div>
+  <dl class="formula__legend"><dt>v(p, m)</dt><dd>間接效用：價格 p、所得 m 時能達到的最高效用</dd><dt>p<sub>1</sub>′, p<sub>1</sub>″</dt><dd>財貨 1 的原價與新價</dd></dl>
+  <p class="formula__note">漲價時 CV 和 EV 都是正的金額：一個是事後要補的，一個是事前要扣的。</p>
+</div>
+<div class="callout callout--key">
+  <p class="callout__title">一句話記住</p>
+  <p>CV 用<mark>新價格</mark>補回舊效用；EV 用<mark>舊價格</mark>扣到新效用。準線性時兩者相等。</p>
+</div>
+<div class="callout callout--tip">
+  <p class="callout__title">小技巧</p>
+  <p>記不住哪個用哪組價格？CV 的 C 想成「事後補償」（compensate），EV 的 E 想成「事前等價」（equivalent）。</p>
+</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="s4">
+  <div class="wrap">
+    <div class="split split--after">
+      <div class="split__text prose">
+<span class="section__num">14.4</span>
+<h2>政策的帳本</h2>
+<p>剩餘不只屬於買方。賣方實際收到的價格，減掉他最低願意接受的價格（供給曲線的高度），就是<strong>生產者剩餘</strong><span class="term">（producer's surplus）</span>，在圖上是價格線下方、供給曲線上方的那一塊。</p>
+<p>兩者加起來，是這個市場一共創造的好處。在自由市場的成交點，這塊總剩餘最大。</p>
+<p>政府一出手，不管是課稅、訂價格上下限，還是直接限制數量，都會把這塊餅重新切一次：有人多拿、有人少拿，還有一塊誰也沒拿到，叫<strong>無謂損失</strong><span class="term">（deadweight loss）</span>。圖 14-4 下方的帳本長條，總長永遠是自由市場的總剩餘，可以看每一種政策怎麼分。</p>
+      </div>
+      <div class="split__fig">
+<figure class="fig" id="fig-14-4" aria-labelledby="fig-14-4-t">
+  <header class="fig__head">
+    <span class="fig__num">圖 14-4 · 可玩</span>
+    <h3 class="fig__title" id="fig-14-4-t">政策的帳本</h3>
+    <p class="fig__hook">餅被重切一次，而且切的時候掉了一塊在地上。</p>
+  </header>
+  <div class="fig__body">
+    <div class="fig__stage">
+      <div class="fig__plot"></div>
+      <ul class="fig__legend"></ul>
+    </div>
+    <div class="fig__panel">
+      <p class="fig__task" data-done="完成：稅額加倍，無謂損失變成 4 倍。三角形的高和底都跟著稅額加倍，面積是平方關係。">切到「從量稅」，把稅額從 3 加倍到 6。無謂損失變成幾倍？</p>
+      <div class="fig__controls"></div>
+      <div class="fig__readouts"></div>
+      <div class="sharebar-wrap">
+        <div class="sharebar-wrap__label"><span>福利帳本：總剩餘怎麼分</span><span class="num"></span></div>
+        <div class="sharebar" role="img" aria-label="福利帳本：總剩餘怎麼分"></div>
+      </div>
+    </div>
+  </div>
+  <p class="fig__note"></p>
+</figure>
+      </div>
+      <div class="split__after prose">
+<div class="formula">
+  <span class="formula__name">關鍵公式 · 帳本永遠平衡</span>
+  <div class="formula__math">$$CS + PS + T + DWL = W_{\max}$$</div>
+  <dl class="formula__legend"><dt>T</dt><dd>政府稅收（數量管制時是配額租）</dd><dt>DWL</dt><dd>無謂損失：誰都沒拿到的部分</dd><dt>W<sub>max</sub></dt><dd>自由市場的總剩餘</dd></dl>
+  <p class="formula__note">帳本長條的總長永遠是 W<sub>max</sub>。干預改變的是怎麼分，以及掉了多少。</p>
+</div>
+<div class="callout callout--key">
+  <p class="callout__title">一句話記住</p>
+  <p>每一種干預都是重新切餅；<mark>掉在地上的那一塊</mark>就是無謂損失。</p>
+</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="s5">
+  <div class="wrap">
+    <div class="section__head">
+      <span class="section__num">14.5</span>
+      <h2>小測驗</h2>
+      <p>五題，選一個答案馬上看解析。全部做完可以重來一次。</p>
+    </div>
+    <div id="quiz-14"></div>
+  </div>
+</section>
+
+<div class="wrap">
+  <nav class="pager" aria-label="章節切換">
+    <a href="ch12.html"><span class="pager__dir">← 上一章 · CH 12</span><span class="pager__title">穩穩拿，還是賭一把？</span></a>
+    <a class="pager__next" href="ch15.html"><span class="pager__dir">下一章 · CH 15 →</span><span class="pager__title">漲價會多賺嗎？</span></a>
+  </nav>
+</div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div>
+      <a class="brand" href="index.html"><span class="brand__dot" aria-hidden="true"></span>拉拉看</a>
+      <p>個體經濟學（一）第 12、14、15、16 章的互動自學講義。章節編號對應 Varian《Intermediate Microeconomics》；網站上所有的圖、文字與題目皆為原創，數字僅供練習。</p>
+    </div>
+    <ul class="footer__links">
+      <li><a href="ch12.html">Ch12 不確定性</a></li><li><a href="ch14.html">Ch14 消費者剩餘</a></li>
+      <li><a href="ch15.html">Ch15 市場需求</a></li><li><a href="ch16.html">Ch16 均衡</a></li><li><a href="practice.html">練習場</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>
