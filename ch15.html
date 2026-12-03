@@ -58,7 +58,7 @@
       <h1>漲價會多賺嗎？</h1>
       <p class="lead">從一個人的需求到整個市場的需求，從「價格變了多少」到「大家有多敏感」。這一章的主角是彈性：它決定漲價會讓收入變多還是變少。</p>
       <p class="hook">巷口雞排從 70 漲到 85。<mark>老闆是賺更多，還是把客人趕跑？</mark>你需要知道哪一個數字才能回答？</p>
-      <div class="chapter-hero__meta"><span class="badge badge--play">4 張可玩圖</span><span class="badge">5 題小測驗</span><span class="badge">閱讀約 25 分鐘</span></div>
+      <div class="chapter-hero__meta"><span class="badge badge--play">4 張可玩圖</span><span class="badge">7 題小測驗</span><span class="badge">閱讀約 25 分鐘</span></div>
     </div>
   </div>
 </section>
@@ -113,6 +113,12 @@
   <div class="formula__math">$$X(p) = x_A(p) + x_B(p)$$</div>
   <dl class="formula__legend"><dt>X(p)</dt><dd>市場需求</dd><dt>x<sub>A</sub>(p), x<sub>B</sub>(p)</dt><dd>A、B 在同一個價格 p 下各買多少</dd></dl>
   <p class="formula__note">某人在價格 p 時不買，他的 x(p) 就是 0，加總時自然消失，這就是折點的來源。</p>
+</div>
+<div class="formula">
+  <span class="formula__name">特例 · n 個一模一樣的消費者</span>
+  <div class="formula__math">$$\begin{gathered} X(p, M) = n\,x(p, m) \\ M = n\,m \end{gathered}$$</div>
+  <dl class="formula__legend"><dt>x(p, m)</dt><dd>一個人的需求，所得是 m</dd><dt>M</dt><dd>全體消費者的總所得</dd></dl>
+  <p class="formula__note">每個價格下的數量都變成 n 倍，等於把個人需求線往橫向拉寬 n 倍，價格軸上的截距不變。同一個價格下，市場需求的彈性和個人需求的彈性一樣，因為 n 在分子分母約掉了。</p>
 </div>
 <div class="callout callout--key">
   <p class="callout__title">一句話記住</p>
@@ -178,6 +184,25 @@
   </table>
 </div>
 <p>區間縮得越小，三種算法越接近，最後都收斂到 <span class="mono">p = 40</span> 那一點的點彈性 <span class="mono">−40/60 ≈ −0.67</span>。練習場的「弧彈性」題型可以自己算幾題。</p>
+<h3>不只價格：其他幾種彈性</h3>
+<p>彈性是一個通用的量尺：<strong>任何一個變數</strong>變動 1%，另一個變數變動百分之幾。換掉分母的那個變數，就得到不同的彈性。</p>
+<div class="table-wrap">
+  <table class="table table--key">
+    <caption class="sr-only">常見的幾種彈性：定義與正負號的意義</caption>
+    <thead><tr><th>彈性</th><th>問的是</th><th>正負號怎麼讀</th></tr></thead>
+    <tbody>
+      <tr><td><strong>所得彈性</strong></td><td>所得變 1%，需求量變幾 %</td><td>&gt;&nbsp;0 正常財，&lt;&nbsp;0 劣等財；&gt;&nbsp;1 是奢侈品，0&nbsp;到&nbsp;1 之間是必需品</td></tr>
+      <tr><td><strong>交叉彈性</strong></td><td>另一個商品漲價 1%，這個商品的需求量變幾 %（全名是交叉價格彈性）</td><td>&gt;&nbsp;0 替代品（咖啡漲價，茶賣更多）；&lt;&nbsp;0 互補品（印表機漲價，墨水賣更少）</td></tr>
+      <tr><td><strong>供給彈性</strong></td><td>價格變 1%，供給量變幾 %</td><td>通常 ≥&nbsp;0；越大代表廠商越容易調整產量</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="formula">
+  <span class="formula__name">關鍵公式 · 所得彈性與交叉價格彈性</span>
+  <div class="formula__math">$$\begin{gathered} \varepsilon_m = \frac{\Delta x_1 / x_1}{\Delta m / m} \\[4pt] \varepsilon_{12} = \frac{\Delta x_1 / x_1}{\Delta p_2 / p_2} \end{gathered}$$</div>
+  <dl class="formula__legend"><dt>m</dt><dd>所得</dd><dt>x<sub>1</sub></dt><dd>商品 1 的需求量</dd><dt>p<sub>2</sub></dt><dd>另一個商品（商品 2）的價格</dd></dl>
+  <p class="formula__note">和價格彈性一樣，分子分母都是百分比，所以不受單位影響。價格彈性看的是「自己的價格」，交叉彈性看的是「別人的價格」。</p>
+</div>
       </div>
     </div>
   </div>
@@ -219,6 +244,20 @@
   <div class="formula__math">$$MR = p\left(1 + \frac{1}{\varepsilon}\right)$$</div>
   <dl class="formula__legend"><dt>p</dt><dd>目前的價格</dd><dt>ε</dt><dd>這一點的價格彈性（負數）</dd></dl>
   <p class="formula__note">|ε| > 1 時 MR > 0，|ε| = 1 時 MR = 0，|ε| < 1 時 MR < 0。</p>
+  <details class="steps">
+    <summary>看推導：這條公式怎麼來</summary>
+    <ol>
+      <li>收益 $R = p(q)\,q$。多賣一單位有兩個效果：這一單位帶進 p；但要賣得出去得降價，前面的 q 單位每單位都少收 $\frac{dp}{dq}$。所以 $MR = p + q\,\dfrac{dp}{dq}$。</li>
+      <li>把 p 提出來：$MR = p\left(1 + \dfrac{q}{p}\cdot\dfrac{dp}{dq}\right)$。括號裡的 $\frac{q}{p}\cdot\frac{dp}{dq}$ 正好是 $\frac{1}{\varepsilon}$，就得到上面的公式。</li>
+      <li>換成從價格的角度看：$\dfrac{dR}{dp} = q + p\,\dfrac{dq}{dp} = q\,(1 + \varepsilon)$。$|\varepsilon| &lt; 1$ 時漲價收益增加，$|\varepsilon| &gt; 1$ 時漲價收益減少。</li>
+    </ol>
+  </details>
+</div>
+<div class="formula">
+  <span class="formula__name">關鍵公式 · 直線需求的 MR</span>
+  <div class="formula__math">$$\begin{gathered} p = a - bq \;\Longrightarrow\; R = aq - bq^2 \\ MR = a - 2bq \end{gathered}$$</div>
+  <dl class="formula__legend"><dt>a</dt><dd>反需求在價格軸上的截距</dd><dt>b</dt><dd>反需求斜率的大小</dd></dl>
+  <p class="formula__note">MR 線和需求線在價格軸上的截距一樣是 a，斜率卻是兩倍陡，所以在 $q = \frac{a}{2b}$ 碰到橫軸，正好是需求線的中點，也就是 |ε| = 1 的地方。圖 15-3 的需求是 p = 100 − q，MR 就是 100 − 2q。</p>
 </div>
 <div class="callout callout--key">
   <p class="callout__title">一句話記住</p>
@@ -269,7 +308,7 @@
       <div class="split__after prose">
 <div class="formula">
   <span class="formula__name">關鍵公式 · 固定彈性需求</span>
-  <div class="formula__math">$$X(p) = k\,p^{\varepsilon}\quad\Longrightarrow\quad R(p) = k\,p^{1+\varepsilon}$$</div>
+  <div class="formula__math">$$\begin{gathered} X(p) = k\,p^{\varepsilon} \\ \Longrightarrow\; R(p) = k\,p^{1+\varepsilon} \end{gathered}$$</div>
   <dl class="formula__legend"><dt>k</dt><dd>規模常數</dd><dt>ε</dt><dd>每一點都相同的價格彈性</dd></dl>
   <p class="formula__note">看 1 + ε 的正負：正的，收益隨價格上升；0，完全不動；負的，隨價格下降。</p>
 </div>
@@ -287,7 +326,7 @@
     <div class="section__head">
       <span class="section__num">15.5</span>
       <h2>小測驗</h2>
-      <p>五題，選一個答案馬上看解析。全部做完可以重來一次。</p>
+      <p>七題，選一個答案馬上看解析。全部做完可以重來一次。</p>
     </div>
     <div id="quiz-15"></div>
   </div>

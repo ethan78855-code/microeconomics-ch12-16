@@ -111,7 +111,16 @@
   <span class="formula__name">關鍵公式 · 均衡條件</span>
   <div class="formula__math">$$D(p^*) = S(p^*)$$</div>
   <dl class="formula__legend"><dt>p*</dt><dd>均衡價格</dd><dt>D(p), S(p)</dt><dd>價格 p 時的需求量與供給量</dd></dl>
-  <p class="formula__note">直線的情形：$a - bp = c + dp \;\Rightarrow\; p^* = \dfrac{a-c}{b+d}$。</p>
+  <p class="formula__note">直線的情形：$a - bp = c + dp \;\Rightarrow\; p^* = \dfrac{a-c}{b+d}$，代回需求得 $q^* = a - bp^* = \dfrac{ad + bc}{b+d}$。</p>
+  <details class="steps">
+    <summary>看另一種解法：用反需求、反供給</summary>
+    <ol>
+      <li>把需求改寫成「價格是數量的函數」：$q = a - bp \;\Rightarrow\; p = \dfrac{a - q}{b}$，這叫<strong>反需求函數</strong>，讀法是「買第 q 單位時，最多願意付多少」。</li>
+      <li>供給也一樣：$q = c + dp \;\Rightarrow\; p = \dfrac{q - c}{d}$，這是<strong>反供給函數</strong>，讀法是「賣第 q 單位時，最少要收多少」。</li>
+      <li>均衡時兩個價格相等：$\dfrac{a - q}{b} = \dfrac{q - c}{d}$，交叉相乘 $d(a - q) = b(q - c)$。</li>
+      <li>整理得 $q^* = \dfrac{ad + bc}{b+d}$，和上面一樣。兩種解法找的是同一個交點：一個是固定價格比數量，一個是固定數量比價格。</li>
+    </ol>
+  </details>
 </div>
 <div class="callout callout--key">
   <p class="callout__title">一句話記住</p>
@@ -160,6 +169,16 @@
   <div class="formula__math">$$p_b - p_s = t,\qquad D(p_b) = S(p_s)$$</div>
   <dl class="formula__legend"><dt>p<sub>b</sub></dt><dd>買方實際付出的價格</dd><dt>p<sub>s</sub></dt><dd>賣方實際留在口袋的價格</dd><dt>t</dt><dd>每單位稅額</dd></dl>
   <p class="formula__note">兩條式子、兩個未知數。誰去繳這筆錢，式子裡根本沒有出現。</p>
+  <details class="steps">
+    <summary>看推導：供需都是直線時的公式</summary>
+    <ol>
+      <li>設需求 $D(p) = a - bp$、供給 $S(p) = c + dp$，把 $p_b = p_s + t$ 代進 $D(p_b) = S(p_s)$：$a - b(p_s + t) = c + d\,p_s$。</li>
+      <li>解出賣方價格：$p_s = \dfrac{a - c - bt}{b+d} = p^* - \dfrac{b}{b+d}\,t$。</li>
+      <li>買方價格：$p_b = p_s + t = p^* + \dfrac{d}{b+d}\,t$。</li>
+      <li>稅後數量：$q_t = c + d\,p_s = q^* - \dfrac{bd}{b+d}\,t$；政府稅收 $T = t \times q_t$。</li>
+      <li>買方多付 $\tfrac{d}{b+d}t$、賣方少收 $\tfrac{b}{b+d}t$。b 是買方對價格的反應、d 是賣方的反應：哪一邊反應小，哪一邊分到的稅就多。</li>
+    </ol>
+  </details>
 </div>
 <div class="callout callout--key">
   <p class="callout__title">一句話記住</p>
@@ -209,9 +228,9 @@
     <div class="prose">
 <div class="formula">
   <span class="formula__name">關鍵公式 · 負擔怎麼分</span>
-  <div class="formula__math">$$\frac{\Delta p_b}{t} = \frac{\eta_S}{\eta_S + |\varepsilon_D|},\qquad \frac{|\Delta p_s|}{t} = \frac{|\varepsilon_D|}{\eta_S + |\varepsilon_D|}$$</div>
+  <div class="formula__math">$$\begin{gathered} \frac{\Delta p_b}{t} = \frac{\eta_S}{\eta_S + |\varepsilon_D|} \\[6pt] \frac{|\Delta p_s|}{t} = \frac{|\varepsilon_D|}{\eta_S + |\varepsilon_D|} \end{gathered}$$</div>
   <dl class="formula__legend"><dt>ε<sub>D</sub></dt><dd>需求的價格彈性</dd><dt>η<sub>S</sub></dt><dd>供給的價格彈性</dd><dt>Δp<sub>b</sub>, Δp<sub>s</sub></dt><dd>買方、賣方價格和稅前相比的變動</dd></dl>
-  <p class="formula__note">彈性在稅前的均衡點計算。供需都是直線時，這個比例是精確的，和稅額大小無關。</p>
+  <p class="formula__note">彈性在稅前的均衡點計算。供需都是直線時，這個比例是精確的，和稅額大小無關。兩式相除，就是常見的寫法 $\dfrac{p_b - p^*}{p^* - p_s} = -\dfrac{\eta_S}{\varepsilon_D}$：買方和賣方分到的比例，等於兩邊彈性的反比。</p>
 </div>
 <div class="callout callout--key">
   <p class="callout__title">一句話記住</p>

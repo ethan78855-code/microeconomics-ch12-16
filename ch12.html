@@ -109,7 +109,7 @@
       <div class="split__after prose">
 <div class="formula">
   <span class="formula__name">關鍵公式 · 期望效用與確定等值</span>
-  <div class="formula__math">$$EU = \pi_1\,u(W_1) + \pi_2\,u(W_2),\qquad u(CE) = EU$$</div>
+  <div class="formula__math">$$\begin{gathered} EU = \pi_1\,u(W_1) + \pi_2\,u(W_2) \\ u(CE) = EU \end{gathered}$$</div>
   <dl class="formula__legend"><dt>π<sub>1</sub>, π<sub>2</sub></dt><dd>兩個結果的機率，加起來是 1</dd><dt>u(·)</dt><dd>效用函數，把錢換成滿足程度</dd><dt>CE</dt><dd>確定等值：效用剛好等於 EU 的那筆確定的錢</dd></dl>
   <p class="formula__note">風險貼水 = EV − CE。效用往下彎時它是正的，直線時是 0，往上彎時是負的。</p>
 </div>
@@ -160,7 +160,22 @@
   <span class="formula__name">關鍵公式 · 最適保額的條件</span>
   <div class="formula__math">$$\frac{\pi\,u^{\prime}(C_a)}{(1-\pi)\,u^{\prime}(C_{na})} = \frac{\gamma}{1-\gamma}$$</div>
   <dl class="formula__legend"><dt>π</dt><dd>出事的機率</dd><dt>γ</dt><dd>每 1 元保額的保費</dd><dt>u′</dt><dd>邊際效用：多一塊錢多出的效用</dd></dl>
-  <p class="formula__note">左邊是無異曲線的斜率（取絕對值），右邊是預算線的斜率。γ = π 時只剩 u′(C<sub>a</sub>) = u′(C<sub>na</sub>)，所以 C<sub>a</sub> = C<sub>na</sub>：買足額。</p>
+  <p class="formula__note">左邊是無異曲線的斜率（取絕對值），也就是兩種狀態之間的<strong>邊際替代率</strong>（MRS）；右邊是預算線的斜率。γ = π 時只剩 u′(C<sub>a</sub>) = u′(C<sub>na</sub>)，所以 C<sub>a</sub> = C<sub>na</sub>：買足額。</p>
+</div>
+<div class="formula">
+  <span class="formula__name">推導 · 競爭會把保費壓到公平</span>
+  <div class="formula__math">$$\begin{aligned} \text{期望利潤} &= \gamma K - \pi K \\ &= (\gamma - \pi)\,K \end{aligned}$$</div>
+  <dl class="formula__legend"><dt>γK</dt><dd>賣出 K 元保額，先收進來的保費</dd><dt>πK</dt><dd>有 π 的機率要賠 K 元，平均要付出的理賠</dd></dl>
+  <details class="steps">
+    <summary>看推導：從零利潤到買足額</summary>
+    <ol>
+      <li>保險公司每賣 K 元保額，一定先收到 γK；只有出事時要賠 K，平均賠 πK。期望利潤就是兩者相減：(γ − π)K。</li>
+      <li>γ &gt; π 時賣保險有賺頭，新的公司會加入，用較低的保費搶客人；γ &lt; π 時賣一張賠一張，公司會退出。保險市場競爭夠激烈時，最後會停在期望利潤 = 0，也就是 <strong>γ = π</strong>，這叫<strong>公平保費</strong>。</li>
+      <li>把 γ = π 代進上面的最適條件：右邊變成 π/(1 − π)，和左邊的機率部分約掉，只剩 $u^{\prime}(C_a) = u^{\prime}(C_{na})$。</li>
+      <li>風險趨避的人，錢越多邊際效用越低，所以邊際效用相等就代表錢一樣多：$C_a = C_{na}$。出不出事都一樣有錢，也就是保了全額 K = L。</li>
+      <li>保費比公平價貴（γ &gt; π）時，右邊比 π/(1 − π) 大，於是 $u^{\prime}(C_a) &gt; u^{\prime}(C_{na})$，代表 $C_a &lt; C_{na}$：保不到全額，自己留一點風險。</li>
+    </ol>
+  </details>
 </div>
 <div class="callout callout--key">
   <p class="callout__title">一句話記住</p>
@@ -207,7 +222,7 @@
       <div class="split__after prose">
 <div class="formula">
   <span class="formula__name">算式 · 兩種天氣的報酬</span>
-  <div class="formula__math">$$R_{\text{sun}} = 15x + 5(10-x),\qquad R_{\text{rain}} = 5x + 15(10-x)$$</div>
+  <div class="formula__math">$$\begin{gathered} R_{\text{sun}} = 15x + 5(10-x) \\ R_{\text{rain}} = 5x + 15(10-x) \end{gathered}$$</div>
   <dl class="formula__legend"><dt>x</dt><dd>冰品股買幾股（一共 10 股，其餘買雨具股）</dd><dt>R<sub>sun</sub>, R<sub>rain</sub></dt><dd>晴天、雨天的總報酬（元）</dd></dl>
   <p class="formula__note">x = 5 時兩式都等於 100：不管天氣如何，報酬都一樣。</p>
 </div>

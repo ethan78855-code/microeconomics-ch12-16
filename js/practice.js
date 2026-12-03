@@ -1,6 +1,6 @@
 /* =========================================================
    practice.js — 練習場
-   六種題型，數字由種子現抽（同一個題號一定抽到同一題）。
+   九種題型，數字由種子現抽（同一個題號一定抽到同一題）。
    先選好「漂亮的答案」再反推題目參數，答案都是整數或一位小數。
    答錯時比對常見錯誤給診斷；打開逐步解答＝放棄這題（不算連續答對）。
    ========================================================= */
@@ -170,8 +170,8 @@
       }, { b: 2, p: 10, e: -0.5, X: 40 });
       const { b, p, e, X } = v, a = X + b * p;
       return {
-        q: `某商品的需求是 <span class="mono">X(p) = ${a} − ${b}p</span>。當價格是 <span class="mono">p = ${p}</span> 時，需求的<strong>價格彈性 ε</strong> 是多少？`,
-        given: [`X(p) = ${a} − ${b}p`, `p = ${p}`], label: '價格彈性 ε', unit: '', ans: e,
+        q: `某商品的需求是 <span class="mono">X(p) = ${linTxt(a, b)}</span>。當價格是 <span class="mono">p = ${p}</span> 時，需求的<strong>價格彈性 ε</strong> 是多少？`,
+        given: [`X(p) = ${linTxt(a, b)}`, `p = ${p}`], label: '價格彈性 ε', unit: '', ans: e,
         diag: [[-e, '漏了負號：需求線往下斜，價格彈性是負的。'], [-X / (b * p), '分子分母顛倒了：ε = (dX/dp) × (p/X)，價格在分子。'],
           [-b, '這是斜率 dX/dp，還要乘上 p/X 才是彈性。'], [-p / (b * X), '你用的是 dp/dX（反需求的斜率）。需求寫成 X(p) 時，dX/dp = −' + b + '。']],
         hint: '先算出這個價格下的數量 X，再用 ε = (dX/dp)·(p/X)。',
@@ -251,18 +251,135 @@
     }[ask];
     const steps = [
       `課稅後要同時成立兩件事：${tx('p_b = p_s + t')}，而且 ${tx('D(p_b) = S(p_s)')}。`,
-      `代入：${tx(`${a} - ${b}(p_s + ${t}) = ${c === 0 ? '' : c + ' + '}${d}p_s`.replace('+ -', '- '))}，解得 ${tx(`p_s = \\dfrac{${a} ${sign(-c)} - ${b * t}}{${b} + ${d}} = ${ps}`)}。`,
+      `代入：${tx(`${a} - ${b}(p_s + ${t}) = ${c === 0 ? '' : c + ' + '}${d === 1 ? '' : d}p_s`.replace('+ -', '- '))}，解得 ${tx(`p_s = \\dfrac{${a} ${sign(-c)} - ${b * t}}{${b} + ${d}} = ${ps}`)}。`,
       `${tx(`p_b = ${ps} + ${t} = ${pb}`)}，成交量 ${tx(`q = S(p_s) = ${q}`)}。`
     ];
     if (ask === 'T') steps.push(`稅收 ${tx(`= t \\times q = ${t} \\times ${q} = ${kn(t * q)}`)}。`);
     return {
       q: `某市場的需求與供給如下。政府對每單位課徵從量稅 <span class="mono">t</span>。請求出<strong>${NAME[ask].replace('p_b', 'p<sub>b</sub>').replace('p_s', 'p<sub>s</sub>')}</strong>。`,
-      given: [`D(p) = ${a} − ${b}p`, `S(p) = ${c === 0 ? '' : c < 0 ? `${d}p − ${-c}` : `${c} + ${d}p`}${c === 0 ? d + 'p' : ''}`, `t = ${t}`],
+      given: [`D(p) = ${linTxt(a, b)}`, `S(p) = ${c === 0 ? '' : c < 0 ? `${d === 1 ? '' : d}p − ${-c}` : `${c} + ${d === 1 ? '' : d}p`}${c === 0 ? (d === 1 ? '' : d) + 'p' : ''}`, `t = ${t}`],
       label: LBL[ask], unit: ask === 'q' ? '' : '元', ans, diag,
       hint: '設 p_b = p_s + t，代進 D(p_b) = S(p_s) 解 p_s。',
       steps,
       after: `買方付 ${pb}、賣方收 ${ps}；稅前價格約 ${fmt.t(p0, 1)}，買方多付 ${fmt.t(pb - p0, 1)}、賣方少收 ${fmt.t(p0 - ps, 1)}。`,
       badge: [`買方負擔 ${fmt.t(share * 100, 0)}%`, 'info']
+    };
+  }
+
+  /* =========================================================
+     題型 7：消費者剩餘（直線需求；漲價的損失 = 長方形 + 三角形）
+     ========================================================= */
+  const linTxt = (a, b) => `${a} − ${b === 1 ? '' : b}p`;
+  const bp = (b, p) => (b === 1 ? `${p}` : `${b}(${p})`);                 // 斜率是 1 時不寫成 1(p)
+  const choke = (a, b, P) => (b === 1 ? `${P}` : `${a}/${b} = ${P}`);
+  function genCS(r) {
+    const ask = r() < 0.7 ? 'loss' : 'cs';
+    const v = search(r, 600, () => {
+      const b = pick(r, [1, 2, 3, 4, 5, 10]), P0 = int(r, 12, 60), p1 = int(r, 2, P0 - 6), dp = pick(r, [1, 2, 3, 4, 5, 6, 8, 10]), p2 = p1 + dp;
+      if (p2 > P0 - 2) return null;
+      const X1 = b * (P0 - p1), X2 = b * (P0 - p2);
+      return X1 <= 400 ? { b, P0, p1, p2, dp, X1, X2 } : null;
+    }, { b: 2, P0: 30, p1: 10, p2: 14, dp: 4, X1: 40, X2: 32 });
+    const { b, P0, p1, p2, dp, X1, X2 } = v, a = b * P0;
+    const R = dp * X2, T = 0.5 * dp * (X1 - X2), loss = R + T, cs1 = 0.5 * X1 * (P0 - p1), cs2 = 0.5 * X2 * (P0 - p2);
+    const lead = `阿哲對手搖飲的需求是 <span class="mono">X(p) = ${linTxt(a, b)}</span>（每月杯數，p 以元計）。`;
+    if (ask === 'cs') return {
+      q: lead + `價格是 <span class="mono">p = ${p1}</span> 元時，他的<strong>消費者剩餘</strong>是多少？`,
+      given: [`X(p) = ${linTxt(a, b)}`, `p = ${p1}`], label: '消費者剩餘 CS', unit: '元', ans: cs1,
+      diag: [[2 * cs1, '忘了乘 ½：直線需求下，消費者剩餘是一個三角形。'], [0.5 * X1 * p1, '三角形的高是「最高願付價格 − 市價」，不是市價本身。'],
+        [0.5 * X1 * P0, '高要扣掉市價：願意付的減掉實際付的，才是剩餘。']],
+      hint: '先找需求線碰到價格軸的地方（最高願付價格），再算三角形面積。',
+      steps: [`最高願付價格：${tx(`X = 0 \\Rightarrow p = ${choke(a, b, P0)}`)}。`, `價格 ${p1} 時的購買量：${tx(`X = ${a} - ${bp(b, p1)} = ${X1}`)}。`,
+        `消費者剩餘是三角形：${tx(`CS = \\tfrac12 \\times ${X1} \\times (${P0} - ${p1}) = ${kn(cs1)}`)} 元。`],
+      after: `底 ${X1} 杯、高 ${P0 - p1} 元的三角形。`,
+      badge: ['CS = ½ × 底 × 高', 'info']
+    };
+    return {
+      q: lead + `價格從 <span class="mono">${p1}</span> 元漲到 <span class="mono">${p2}</span> 元，他的消費者剩餘<strong>減少多少</strong>？`,
+      given: [`X(p) = ${linTxt(a, b)}`, `p′ = ${p1}`, `p″ = ${p2}`], label: '消費者剩餘減少', unit: '元', ans: loss,
+      diag: [[dp * X1, '長方形要乘新的購買量 X″，不是原本的 X′。原本多買的那幾單位，算在三角形裡。'],
+        [R, '只算了長方形（繼續買的部分多付的錢）。不再買的那幾單位也損失了剩餘，是一個三角形。'],
+        [dp * X1 + T, '長方形用了原本的數量 X′，三角形那一塊就被算了兩次。'],
+        [cs2, '這是漲價後還剩下的消費者剩餘，題目問的是減少了多少。'],
+        [T, `只算了三角形。繼續買的那些單位，每單位多付了 ${dp} 元，是一個長方形。`]],
+      hint: '損失 = 長方形（新的購買量 × 漲價幅度）＋ 三角形（½ × 漲價幅度 × 少買的量）。',
+      steps: [`漲價前後的購買量：${tx(`X' = ${a} - ${bp(b, p1)} = ${X1}`)}，${tx(`X'' = ${a} - ${bp(b, p2)} = ${X2}`)}。`,
+        `繼續買的 ${X2} 單位，每單位多付 ${dp} 元：${tx(`R = ${dp} \\times ${X2} = ${kn(R)}`)}。`,
+        `不再買的 ${X1 - X2} 單位，損失的剩餘是三角形：${tx(`T = \\tfrac12 \\times ${dp} \\times ${X1 - X2} = ${kt(T)}`)}。`,
+        `${tx(`\\Delta CS = R + T = ${kn(R)} + ${kt(T)} = ${kn(loss)}`)} 元。`],
+      after: `也可以直接相減：漲價前 CS = ${show(cs1)}，漲價後 ${show(cs2)}，差 ${show(loss)}。`,
+      badge: ['損失 = 長方形 + 三角形', 'info']
+    };
+  }
+
+  /* =========================================================
+     題型 8：市場需求（兩人水平加總；價格高於某人的上限時他不買）
+     ========================================================= */
+  function genMarket(r) {
+    const ask = r() < 0.75 ? 'X' : 'kink';
+    const v = search(r, 600, () => {
+      const bA = int(r, 1, 5), bB = int(r, 1, 5), PA = int(r, 20, 60), PB = int(r, 8, PA - 6);
+      const above = r() < 0.55, p = above ? int(r, PB + 1, PA - 2) : int(r, 2, PB - 2);
+      return p > 0 ? { bA, bB, PA, PB, p, above } : null;
+    }, { bA: 2, bB: 3, PA: 40, PB: 20, p: 25, above: true });
+    const { bA, bB, PA, PB, p, above } = v, aA = bA * PA, aB = bB * PB;
+    const xA = bA * (PA - p), xB = Math.max(0, bB * (PB - p)), X = xA + xB, naive = aA + aB - (bA + bB) * p;
+    const lead = `某個小市場只有兩位買家。小安的需求是 <span class="mono">x<sub>A</sub>(p) = ${linTxt(aA, bA)}</span>，小平的需求是 <span class="mono">x<sub>B</sub>(p) = ${linTxt(aB, bB)}</span>（需求量最少是 0，不會是負的）。`;
+    const given = [`x<sub>A</sub>(p) = ${linTxt(aA, bA)}`, `x<sub>B</sub>(p) = ${linTxt(aB, bB)}`];
+    const s1 = `先找每個人的最高願付價格（需求量剛好變成 0 的價格）：小安 ${tx(choke(aA, bA, PA))}，小平 ${tx(choke(aB, bB, PB))}。`;
+    if (ask === 'kink') return {
+      q: lead + '把兩人的需求水平加總成市場需求線。這條線會在哪一個<strong>價格</strong>出現折點？',
+      given, label: '折點的價格', unit: '元', ans: PB,
+      diag: [[PA, '這是小安的最高願付價格，也就是市場需求線的最上端。折點在第二個人開始買的地方。'],
+        [(aA + aB) / (bA + bB), '這是把兩條式子直接相加後，令需求量 = 0 解出來的價格。折點是其中一個人的需求量剛好變成 0 的價格。']],
+      hint: '價格從很高往下降，誰先開始買？另一個人在什麼價格加入？',
+      steps: [s1, `價格高於 ${PB} 時只有小安在買，市場需求就是 ${tx(`x_A(p)`)}，斜率是 ${tx(`-${bA}`)}。`,
+        `價格一低於 ${PB}，小平也開始買，市場需求變成 ${tx(`X(p) = ${aA + aB} - ${bA + bB}p`)}，斜率變成 ${tx(`-${bA + bB}`)}。所以折點在 ${tx(`p = ${PB}`)}。`],
+      after: `p ≥ ${PB} 時只有小安，p < ${PB} 時兩人都買。`,
+      badge: ['折點 = 有人加入或退出的價格', 'info']
+    };
+    return {
+      q: lead + `價格是 <span class="mono">p = ${p}</span> 元時，<strong>市場需求量</strong>是多少？`,
+      given: given.concat([`p = ${p}`]), label: '市場需求量 X', unit: '', ans: X,
+      diag: above ? [[naive, `小平在這個價格已經不買了（他最多只願意付 ${PB} 元），他的需求量是 0。直接把兩條式子相加，會把負的數量也加進去。`]]
+        : [[xA, '小平在這個價格也會買，要把他的量加進來。'], [xB, '小安在這個價格也會買，要把他的量加進來。'], [aA + aB, '忘了代入價格：要算的是價格為 ' + p + ' 時的數量。']],
+      hint: '先檢查兩個人在這個價格下買不買，再把買的人的數量相加。',
+      steps: above ? [s1, `${tx(`p = ${p}`)} 高於小平的上限 ${PB}，所以小平不買：${tx('x_B = 0')}。`,
+        `只有小安在買：${tx(`X = x_A(${p}) = ${aA} - ${bp(bA, p)} = ${X}`)}。`]
+        : [s1, `${tx(`p = ${p}`)} 低於兩人的上限，兩個人都會買。`,
+          `${tx(`X = x_A + x_B = [${aA} - ${bp(bA, p)}] + [${aB} - ${bp(bB, p)}] = ${xA} + ${xB} = ${X}`)}。`],
+      after: above ? `這個價格只有小安在買；p 低於 ${PB} 之後小平才加入。` : `兩人都在買，這一段的市場需求是 X(p) = ${aA + aB} − ${bA + bB}p。`,
+      badge: [above ? '高於某人的上限，他就退出' : '同一個價格下，數量相加', 'info']
+    };
+  }
+
+  /* =========================================================
+     題型 9：從量稅的無謂損失（D(p) = a − bp、S(p) = c + dp）
+     ========================================================= */
+  function genDWL(r) {
+    const v = search(r, 900, () => {
+      const b = int(r, 1, 5), d = int(r, 1, 5), p0 = int(r, 10, 40), q0 = 10 * int(r, 3, 15), t = pick(r, [3, 4, 5, 6, 8, 10]);   // t = 2 時 ½·t·Δq 剛好等於 Δq，忘了乘 ½t 也會「答對」
+      const pd = b * t / (b + d), dq = d * pd, qt = q0 - dq, dwl = 0.5 * t * dq, c = q0 - d * p0;
+      return qt > 4 && isTenth(pd) && isTenth(dq) && isTenth(dwl) && c >= -60 && c <= 30 ? { b, d, p0, q0, t, pd, dq, qt, dwl, c, a: q0 + b * p0 } : null;
+    }, { b: 2, d: 2, p0: 20, q0: 60, t: 4, pd: 2, dq: 4, qt: 56, dwl: 8, c: 20, a: 100 });
+    const { a, b, c, d, t, p0, q0, pd, dq, qt, dwl } = v, ps = p0 - pd;
+    const dp_ = d === 1 ? 'p' : `${d}p`, bp_ = b === 1 ? 'p' : `${b}p`;
+    const sTxt = c === 0 ? dp_ : c < 0 ? `${dp_} − ${-c}` : `${c} + ${dp_}`;
+    const sTex = c === 0 ? dp_ : c < 0 ? `${dp_} - ${-c}` : `${c} + ${dp_}`;
+    return {
+      q: `某市場的需求是 <span class="mono">D(p) = ${linTxt(a, b)}</span>，供給是 <span class="mono">S(p) = ${sTxt}</span>。政府對每單位課徵 <span class="mono">t = ${t}</span> 元的從量稅。這個稅造成的<strong>無謂損失</strong>是多少？`,
+      given: [`D(p) = ${linTxt(a, b)}`, `S(p) = ${sTxt}`, `t = ${t}`], label: '無謂損失 DWL', unit: '元', ans: dwl,
+      diag: [[t * dq, '忘了乘 ½：無謂損失是一個三角形，底是稅額 t，高是少掉的成交量。'],
+        [t * qt, '這是政府的稅收 t × q_t。稅收只是從買賣雙方移到政府手上，不算損失。'],
+        [0.5 * t * qt, '三角形的另一邊是「少掉的成交量」q* − q_t，不是稅後的成交量。'],
+        [dq, '這是少掉的成交量，還要乘上 ½ × t 才是面積。']],
+      hint: '先算稅前和稅後的成交量，無謂損失 = ½ × t × (q* − q_t)。',
+      steps: [`稅前均衡：${tx(`${a} - ${bp_} = ${sTex} \\Rightarrow p^* = \\dfrac{${a - c}}{${b + d}} = ${p0}`)}，${tx(`q^* = ${q0}`)}。`,
+        `稅後：把 ${tx('p_b = p_s + t')} 代進 ${tx('D(p_b) = S(p_s)')}，得 ${tx(`p_s = ${kt(ps)}`)}、${tx(`p_b = ${kt(ps + t)}`)}，${tx(`q_t = S(p_s) = ${kt(qt)}`)}。`,
+        `成交量少了 ${tx(`q^* - q_t = ${kt(dq)}`)}，這些交易本來雙方都有賺頭，現在沒有發生。`,
+        `${tx(`DWL = \\tfrac12 \\times ${t} \\times ${kt(dq)} = ${kt(dwl)}`)} 元。`],
+      after: `稅收 ${show(t * qt)}，無謂損失 ${show(dwl)}：後者是誰都沒拿到的部分。`,
+      badge: ['DWL = ½ × t × 少掉的量', 'info']
     };
   }
 
@@ -273,9 +390,12 @@
     state: { name: '狀態預算線', title: '狀態依存的預算線', ch: '第 12 章', gen: genState },
     point: { name: '點彈性', title: '點彈性與邊際收益', ch: '第 15 章', gen: genPoint },
     arc: { name: '弧彈性', title: '弧彈性（中點公式）', ch: '第 15 章', gen: genArc },
-    tax: { name: '課稅均衡', title: '課稅後的均衡', ch: '第 16 章', gen: genTax }
+    tax: { name: '課稅均衡', title: '課稅後的均衡', ch: '第 16 章', gen: genTax },
+    cs: { name: '消費者剩餘', title: '消費者剩餘與漲價的損失', ch: '第 14 章', gen: genCS },
+    market: { name: '需求加總', title: '市場需求：水平加總', ch: '第 15 章', gen: genMarket },
+    dwl: { name: '無謂損失', title: '從量稅的無謂損失', ch: '第 16 章', gen: genDWL }
   };
-  const ORDER = ['lottery', 'insure', 'state', 'point', 'arc', 'tax'];
+  const ORDER = ['lottery', 'insure', 'state', 'cs', 'market', 'point', 'arc', 'tax', 'dwl'];
 
   /* ---------- 計分（存在這台裝置） ---------- */
   const KEY = 'lalakan-practice';

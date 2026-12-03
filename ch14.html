@@ -113,6 +113,21 @@
   <dl class="formula__legend"><dt>p(x)</dt><dd>第 x 單位的保留價格（反需求函數）</dd><dt>x*</dt><dd>價格為 p* 時的購買量</dd></dl>
   <p class="formula__note">第一項是「願意付的總額」，第二項是「實際付的總額」。需求是直線時，CS 就是一個三角形：½ × 底 × 高。</p>
 </div>
+<div class="formula">
+  <span class="formula__name">推導 · 準線性時，面積剛好就是效用</span>
+  <div class="formula__math">$$\begin{gathered} U(x, y) = u(x) + y \\ \Longrightarrow\; p = u^{\prime}(x) \end{gathered}$$</div>
+  <dl class="formula__legend"><dt>u(x)</dt><dd>從這個商品得到的效用（以元計）</dd><dt>y</dt><dd>剩下的錢，拿去買其他東西</dd></dl>
+  <details class="steps">
+    <summary>看推導：為什麼 CS 是準確的</summary>
+    <ol>
+      <li>預算是 $px + y = m$，所以 $y = m - px$，效用變成 $u(x) + m - px$。</li>
+      <li>對 x 微分令它等於 0：$u^{\prime}(x) - p = 0$，也就是 $p = u^{\prime}(x)$。反需求函數就是邊際效用：第 x 單位的保留價格，正好是它多帶來的效用。</li>
+      <li>需求曲線下、從 0 到 $x^*$ 的面積是 $\int_0^{x^*} u^{\prime}(x)\,dx = u(x^*) - u(0)$，也就是買這些東西得到的總效用。</li>
+      <li>扣掉付出去的 $p^*x^*$：買 $x^*$ 單位的效用是 $u(x^*) + m - p^*x^*$，完全不買是 $u(0) + m$。兩者相減正好是 CS。</li>
+      <li>關鍵在 y 前面的係數是 1：多 1 元就多 1 單位效用，效用可以直接用「元」來量。不是準線性時，所得一變需求也會跟著變（<strong>所得效果</strong>），面積就只是近似。</li>
+    </ol>
+  </details>
+</div>
 <div class="callout callout--key">
   <p class="callout__title">一句話記住</p>
   <p>消費者剩餘 = <mark>願意付的 − 實際付的</mark>，畫出來就是需求線和價格線夾住的那一塊。</p>
@@ -156,7 +171,7 @@
       <div class="split__after prose">
 <div class="formula">
   <span class="formula__name">關鍵公式 · 剩餘的變化</span>
-  <div class="formula__math">$$\Delta CS = \underbrace{(p'' - p')\,x''}_{R} \;+\; \underbrace{\tfrac12\,(p'' - p')\,(x' - x'')}_{T}$$</div>
+  <div class="formula__math">$$\begin{aligned} \Delta CS &= \underbrace{(p'' - p')\,x''}_{R} \\ &\quad + \underbrace{\tfrac12\,(p'' - p')\,(x' - x'')}_{T} \end{aligned}$$</div>
   <dl class="formula__legend"><dt>x′, x″</dt><dd>原價、新價下的購買量</dd><dt>R</dt><dd>繼續買的部分，多付的錢</dd><dt>T</dt><dd>不再買的部分，損失的剩餘</dd></dl>
   <p class="formula__note">T 用三角形公式，只在需求是直線時成立；需求是曲線時要用積分。</p>
 </div>
@@ -207,9 +222,38 @@
     <div class="prose">
 <div class="formula">
   <span class="formula__name">關鍵公式 · 用間接效用定義 CV 與 EV</span>
-  <div class="formula__math">$$v(p_1'',\, m + CV) = v(p_1',\, m),\qquad v(p_1',\, m - EV) = v(p_1'',\, m)$$</div>
+  <div class="formula__math">$$\begin{gathered} v(p_1'',\, m + CV) = v(p_1',\, m) \\ v(p_1',\, m - EV) = v(p_1'',\, m) \end{gathered}$$</div>
   <dl class="formula__legend"><dt>v(p, m)</dt><dd>間接效用：價格 p、所得 m 時能達到的最高效用</dd><dt>p<sub>1</sub>′, p<sub>1</sub>″</dt><dd>財貨 1 的原價與新價</dd></dl>
   <p class="formula__note">漲價時 CV 和 EV 都是正的金額：一個是事後要補的，一個是事前要扣的。</p>
+</div>
+<div class="formula">
+  <span class="formula__name">推導 · 準線性時三個數字一樣</span>
+  <div class="formula__math">$$v(p, m) = CS(p) + u(0) + m$$</div>
+  <dl class="formula__legend"><dt>CS(p)</dt><dd>價格為 p 時的消費者剩餘</dd><dt>u(0)</dt><dd>完全不買時的效用，是個常數</dd></dl>
+  <details class="steps">
+    <summary>看推導：代進 CV 和 EV 的定義</summary>
+    <ol>
+      <li>準線性效用 $u(x) + y$ 下，需求量 $x(p)$ 只看價格、不看所得：多出來的錢全拿去買 y。</li>
+      <li>代回效用：$v(p, m) = u(x(p)) + m - p\,x(p) = CS(p) + u(0) + m$。所得 m 是直接加上去的。</li>
+      <li>CV 的定義：$CS(p'') + u(0) + m + CV = CS(p') + u(0) + m$，所以 $CV = CS(p') - CS(p'')$。</li>
+      <li>EV 的定義：$CS(p') + u(0) + m - EV = CS(p'') + u(0) + m$，所以 $EV = CS(p') - CS(p'')$。</li>
+      <li>兩個都等於漲價造成的消費者剩餘損失，所以 $CV = EV = \Delta CS$。</li>
+    </ol>
+  </details>
+</div>
+<div class="formula">
+  <span class="formula__name">直覺 · 一般情況下三者怎麼排</span>
+  <div class="formula__math">$$EV \;&lt;\; \Delta CS \;&lt;\; CV$$</div>
+  <p class="formula__note">正常財漲價時成立，三者都取損失的大小。</p>
+  <details class="steps">
+    <summary>看說明：差別就在所得效果</summary>
+    <ol>
+      <li>ΔCS 用的是一般的需求曲線。漲價會讓你變窮，正常財會因為變窮再少買一點，這是所得效果。</li>
+      <li>CV 補錢讓你回到<strong>原本</strong>的效用。被補償的你沒有變窮，不會因為所得效果少買，對應的需求線在一般需求線右邊，量出來的面積比較大：CV &gt; ΔCS。</li>
+      <li>EV 把你固定在漲價<strong>之後</strong>、比較低的效用。那時你比較窮，對應的需求線在一般需求線左邊，面積比較小：EV &lt; ΔCS。</li>
+      <li>所得效果越小，三條線越靠近；所得效果是零（準線性），三個數字就完全一樣。圖 14-3 切換效用函數可以看到這件事。</li>
+    </ol>
+  </details>
 </div>
 <div class="callout callout--key">
   <p class="callout__title">一句話記住</p>
@@ -264,6 +308,12 @@
   <div class="formula__math">$$CS + PS + T + DWL = W_{\max}$$</div>
   <dl class="formula__legend"><dt>T</dt><dd>政府稅收（數量管制時是配額租）</dd><dt>DWL</dt><dd>無謂損失：誰都沒拿到的部分</dd><dt>W<sub>max</sub></dt><dd>自由市場的總剩餘</dd></dl>
   <p class="formula__note">帳本長條的總長永遠是 W<sub>max</sub>。干預改變的是怎麼分，以及掉了多少。</p>
+</div>
+<div class="formula">
+  <span class="formula__name">關鍵公式 · 生產者剩餘</span>
+  <div class="formula__math">$$\begin{aligned} PS &= p^*y^* - c_v(y^*) \\ &= \int_0^{y^*}\big(p^* - MC(y)\big)\,dy \end{aligned}$$</div>
+  <dl class="formula__legend"><dt>y*</dt><dd>賣出的數量</dd><dt>c<sub>v</sub>(y)</dt><dd>變動成本：會隨產量增減的成本</dd><dt>MC(y)</dt><dd>邊際成本，也就是供給曲線的高度</dd></dl>
+  <p class="formula__note">供給曲線的高度是多生產一單位要多花的錢。每一單位的「收到的價格 − 邊際成本」加起來，就是收入減掉變動成本。固定成本不管生產多少都要付，不算在裡面。和消費者剩餘對稱：一個是「願意付 − 實際付」，一個是「實際收 − 最少要收」。</p>
 </div>
 <div class="callout callout--key">
   <p class="callout__title">一句話記住</p>

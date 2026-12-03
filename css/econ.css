@@ -162,3 +162,28 @@ html:has(.toc--sticky) { scroll-padding-top: calc(var(--nav-h) + 84px); }
 /* 獨占整列但不是 .fig--wide 的圖卡（15-1 三格並排）也多留一點呼吸 */
 .stack > .fig { margin-top: var(--s6); }
 .stack > .fig + * { margin-top: var(--s6); }
+
+/* ---------- 補充推導：公式卡裡可以展開的步驟 ---------------------------------- */
+.formula details.steps { margin-top: var(--s3); }
+.formula details.steps > summary { padding-inline: 0; min-height: 44px; font-size: var(--fs-small); }
+.formula .steps ol { padding: 0 0 var(--s2); }
+.formula .steps li { font-size: var(--fs-small); padding: var(--s3) var(--s3) var(--s3) 48px; }
+.formula .steps li::before { width: 26px; height: 26px; }
+.prose .steps li + li { margin-top: 0; }
+.steps li .katex-display { overflow-x: auto; overflow-y: hidden; padding-block: 2px; }
+/* 手機上公式字小一點，長公式拆成兩行（gathered / aligned），不用左右捲 */
+@media (max-width: 480px) { .formula__math { font-size: 1rem; } }
+/* 練習場九種題型：手機上排成整齊的 3 × 3，不會剩一顆按鈕獨占一行 */
+@media (max-width: 560px) {
+  #practice-types { width: 100%; }
+  #practice-types .seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
+  #practice-types .seg__btn { padding: 0 4px; }
+}
+/* 平板直放：5 + 4，避免 8 + 1 */
+@media (min-width: 561px) and (max-width: 900px) {
+  #practice-types { width: 100%; }
+  #practice-types .seg { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: 100%; }
+  #practice-types .seg__btn { padding: 0 6px; }
+}
+/* 名詞對照表：第一欄（名詞）不拆行 */
+.table--key td:first-child { white-space: nowrap; }
